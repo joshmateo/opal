@@ -93,12 +93,13 @@ Scheme/polarity toggle syncing root data-theme, button aria-pressed/data-state, 
 
 ## Tools
 
-- opal-headless-lint (tools/headless-lint.mjs): leak check for opal CSS and JS
-- opal-contract-check <css...> (tools/contract-check.mjs): site tokens vs contract.json (warn in dev, fail when CI=true or --strict)
-- opal-scope-guard <role> (tools/scope-guard.mjs): git diff must stay inside the role's owned paths from .agents/scope.json
+- node opal/tools/sync.mjs <tag> | --check: vendor a pinned release from joshmateo/opal and verify zero local drift
+- node opal/tools/headless-lint.mjs: leak check for opal CSS and JS
+- node opal/tools/contract-check.mjs <css...>: site tokens vs contract.json (warn in dev, fail when CI=true or --strict)
+- node opal/tools/scope-guard.mjs <role>: git diff must stay inside the role's owned paths from .agents/scope.json
 - node tools/gen-doc.mjs [--check]: regenerates OPAL.md from manifest.json, enforces under 200 lines
 - npm run check: unit tests, headless lint, OPAL.md sync, Playwright fixture + Axe
 
 ## Graduating a pattern from a site into opal
 
-1. Pattern proven on a site. 2. Add primitives/<name>/{name.js,fixture.html} and a spec. 3. Add it to manifest.json and run npm run doc. 4. Tag a release (e.g. v0.2.0) and bump @joshmateo/opal in consuming sites. 5. Rewire sites to data-* hooks, delete local copies, and run each site's gates.
+1. Pattern proven on a site. 2. Add primitives/<name>/{name.js,fixture.html} and a spec in joshmateo/opal. 3. Add it to manifest.json and run npm run doc. 4. Tag a release (e.g. v0.2.0) and run node opal/tools/sync.mjs v0.2.0 in consuming sites. 5. Rewire sites to data-* hooks, delete local copies, and run each site's gates.

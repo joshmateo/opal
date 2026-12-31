@@ -34,12 +34,14 @@
     "./tools/contract-check": "./tools/contract-check.mjs",
     "./tools/headless-lint": "./tools/headless-lint.mjs",
     "./tools/gen-doc": "./tools/gen-doc.mjs",
-    "./tools/scope-guard": "./tools/scope-guard.mjs"
+    "./tools/scope-guard": "./tools/scope-guard.mjs",
+    "./tools/sync": "./tools/sync.mjs"
   },
   "bin": {
     "opal-contract-check": "./tools/contract-check.mjs",
     "opal-headless-lint": "./tools/headless-lint.mjs",
-    "opal-scope-guard": "./tools/scope-guard.mjs"
+    "opal-scope-guard": "./tools/scope-guard.mjs",
+    "opal-sync": "./tools/sync.mjs"
   },
   "scripts": {
     "test": "node --test test/opal.test.mjs",

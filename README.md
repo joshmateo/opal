@@ -6,26 +6,26 @@ Headless behavioral primitives, structural CSS, and a minimal semantic token con
 - **Zero runtime dependencies, zero build step:** Plain standard ES modules (`primitives/<name>/<name>.js`), a single `@layer opal` stylesheet (`structural.css`), and standard CSS custom properties (`contract.json`).
 - **Agent-first entry point:** [`OPAL.md`](OPAL.md) is auto-generated from [`manifest.json`](manifest.json) and stays under 200 lines.
 
-## Install in a Consuming Site
+## Install / Sync in a Consuming Site
 
-Pin to a release tag via Git URL (no npm registry publishing required):
+Vendor a pinned release tag directly into a site's `opal/` directory (zero npm registry, zero `node_modules` required, verified by SHA-256 checksum in `opal/.upstream.json`):
 
-```json
-{
-  "dependencies": {
-    "@joshmateo/opal": "github:joshmateo/opal#v0.1.0"
-  }
-}
+```bash
+# Bootstrap into a new site (or update an existing site to a new tag)
+node opal/tools/sync.mjs v0.1.0
+
+# Verify zero local drift in CI
+node opal/tools/sync.mjs --check
 ```
 
 ## Primitives (`v0.1.0`)
 
-| Primitive | Root Hook | Export |
+| Primitive | Root Hook | Module |
 | --- | --- | --- |
-| `toggle-group` | `[data-opal="toggle-group"]` | `@joshmateo/opal/toggle-group` |
-| `carousel-rail` | `[data-carousel="rail"]` | `@joshmateo/opal/carousel-rail` |
-| `dialog` | `dialog[data-opal="dialog"]` | `@joshmateo/opal/dialog` |
-| `theme-toggle` | `[data-opal="theme-toggle"]` | `@joshmateo/opal/theme-toggle` |
+| `toggle-group` | `[data-opal="toggle-group"]` | `opal/primitives/toggle-group/toggle-group.js` |
+| `carousel-rail` | `[data-carousel="rail"]` | `opal/primitives/carousel-rail/carousel-rail.js` |
+| `dialog` | `dialog[data-opal="dialog"]` | `opal/primitives/dialog/dialog.js` |
+| `theme-toggle` | `[data-opal="theme-toggle"]` | `opal/primitives/theme-toggle/theme-toggle.js` |
 
 ## Contract & CLI Tools
 
@@ -33,7 +33,10 @@ Consuming sites declare `@layer opal` first and define the 8 required semantic t
 
 ```bash
 # Warn in dev, fail when CI=true or --strict
-npx opal-contract-check dist/styles/main.css
+node opal/tools/contract-check.mjs dist/styles/main.css
+
+# Verify zero local drift against upstream release tag
+node opal/tools/sync.mjs --check
 
 # Verify headless boundary on opal source
 npm run lint
