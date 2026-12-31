@@ -1,0 +1,56 @@
+{
+  "name": "@joshmateo/opal",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Headless behavioral primitives, structural CSS, and semantic token contract for personal sites (zero theme, zero accent, zero runtime dependencies).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joshmateo/opal.git"
+  },
+  "homepage": "https://github.com/joshmateo/opal",
+  "author": "Josh Mateo <https://joshmateo.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "OPAL.md",
+    "contract.json",
+    "manifest.json",
+    "structural.css",
+    "primitives/",
+    "tools/"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./contract.json": "./contract.json",
+    "./manifest.json": "./manifest.json",
+    "./OPAL.md": "./OPAL.md",
+    "./structural.css": "./structural.css",
+    "./carousel-rail": "./primitives/carousel-rail/carousel-rail.js",
+    "./dialog": "./primitives/dialog/dialog.js",
+    "./theme-toggle": "./primitives/theme-toggle/theme-toggle.js",
+    "./toggle-group": "./primitives/toggle-group/toggle-group.js",
+    "./tools/contract-check": "./tools/contract-check.mjs",
+    "./tools/headless-lint": "./tools/headless-lint.mjs",
+    "./tools/gen-doc": "./tools/gen-doc.mjs",
+    "./tools/scope-guard": "./tools/scope-guard.mjs"
+  },
+  "bin": {
+    "opal-contract-check": "./tools/contract-check.mjs",
+    "opal-headless-lint": "./tools/headless-lint.mjs",
+    "opal-scope-guard": "./tools/scope-guard.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/opal.test.mjs",
+    "lint": "node tools/headless-lint.mjs",
+    "doc": "node tools/gen-doc.mjs",
+    "doc:check": "node tools/gen-doc.mjs --check",
+    "e2e": "playwright test -c test/playwright.config.mjs",
+    "check": "npm test && npm run lint && npm run doc:check && npm run e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@playwright/test": "^1.59.1"
+  }
+}
