@@ -5,7 +5,7 @@
   "description": "Headless behavioral primitives, structural CSS, and semantic token contract for personal sites (zero theme, zero accent, zero runtime dependencies).",
   "repository": {
     "type": "git",
-    "url": "https://github.com/joshmateo/opal.git"
+    "url": "git+https://github.com/joshmateo/opal.git"
   },
   "homepage": "https://github.com/joshmateo/opal",
   "author": "Josh Mateo <https://joshmateo.com>",
