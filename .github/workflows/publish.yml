@@ -1,0 +1,38 @@
+name: Publish @joshmateo/opal
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install devDependencies
+        run: npm ci
+
+      - name: Verify unit tests, headless lint, and OPAL.md sync
+        run: npm test && npm run lint && npm run doc:check
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify Playwright keyboard, ARIA, and Axe fixtures
+        run: npm run e2e
+
+      - name: Publish to npmjs.org (OIDC Trusted Publishing with provenance)
+        run: npm publish --provenance --access public

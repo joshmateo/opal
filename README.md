@@ -6,26 +6,22 @@ Headless behavioral primitives, structural CSS, and a minimal semantic token con
 - **Zero runtime dependencies, zero build step:** Plain standard ES modules (`primitives/<name>/<name>.js`), a single `@layer opal` stylesheet (`structural.css`), and standard CSS custom properties (`contract.json`).
 - **Agent-first entry point:** [`OPAL.md`](OPAL.md) is auto-generated from [`manifest.json`](manifest.json) and stays under 200 lines.
 
-## Install / Sync in a Consuming Site
-
-Vendor a pinned release tag directly into a site's `opal/` directory (zero npm registry, zero `node_modules` required, verified by SHA-256 checksum in `opal/.upstream.json`):
+## Install in a Consuming Site
 
 ```bash
-# Bootstrap into a new site (or update an existing site to a new tag)
-node opal/tools/sync.mjs v0.1.0
-
-# Verify zero local drift in CI
-node opal/tools/sync.mjs --check
+npm install @joshmateo/opal
 ```
+
+Zero runtime dependencies (`node_modules/@joshmateo/opal` is ~17 KB unpacked, plain ESM + CSS). Resolve assets directly from `node_modules/@joshmateo/opal/` in your build script via `import.meta.resolve('@joshmateo/opal/structural.css')` and `import.meta.resolve('@joshmateo/opal/<primitive>')`.
 
 ## Primitives (`v0.1.0`)
 
-| Primitive | Root Hook | Module |
+| Primitive | Root Hook | Package Export |
 | --- | --- | --- |
-| `toggle-group` | `[data-opal="toggle-group"]` | `opal/primitives/toggle-group/toggle-group.js` |
-| `carousel-rail` | `[data-carousel="rail"]` | `opal/primitives/carousel-rail/carousel-rail.js` |
-| `dialog` | `dialog[data-opal="dialog"]` | `opal/primitives/dialog/dialog.js` |
-| `theme-toggle` | `[data-opal="theme-toggle"]` | `opal/primitives/theme-toggle/theme-toggle.js` |
+| `toggle-group` | `[data-opal="toggle-group"]` | `@joshmateo/opal/toggle-group` |
+| `carousel-rail` | `[data-carousel="rail"]` | `@joshmateo/opal/carousel-rail` |
+| `dialog` | `dialog[data-opal="dialog"]` | `@joshmateo/opal/dialog` |
+| `theme-toggle` | `[data-opal="theme-toggle"]` | `@joshmateo/opal/theme-toggle` |
 
 ## Contract & CLI Tools
 
@@ -33,10 +29,10 @@ Consuming sites declare `@layer opal` first and define the 8 required semantic t
 
 ```bash
 # Warn in dev, fail when CI=true or --strict
-node opal/tools/contract-check.mjs dist/styles/main.css
+npx opal-contract-check dist/styles/main.css
 
-# Verify zero local drift against upstream release tag
-node opal/tools/sync.mjs --check
+# Role scope guard using .agents/scope.json
+npx opal-scope-guard site
 
 # Verify headless boundary on opal source
 npm run lint

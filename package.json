@@ -10,6 +10,9 @@
   "homepage": "https://github.com/joshmateo/opal",
   "author": "Josh Mateo <https://joshmateo.com>",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -34,14 +37,12 @@
     "./tools/contract-check": "./tools/contract-check.mjs",
     "./tools/headless-lint": "./tools/headless-lint.mjs",
     "./tools/gen-doc": "./tools/gen-doc.mjs",
-    "./tools/scope-guard": "./tools/scope-guard.mjs",
-    "./tools/sync": "./tools/sync.mjs"
+    "./tools/scope-guard": "./tools/scope-guard.mjs"
   },
   "bin": {
     "opal-contract-check": "./tools/contract-check.mjs",
     "opal-headless-lint": "./tools/headless-lint.mjs",
-    "opal-scope-guard": "./tools/scope-guard.mjs",
-    "opal-sync": "./tools/sync.mjs"
+    "opal-scope-guard": "./tools/scope-guard.mjs"
   },
   "scripts": {
     "test": "node --test test/opal.test.mjs",
