@@ -1,6 +1,6 @@
 {
   "name": "@joshmateo/opal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Headless behavioral primitives, structural CSS, and semantic token contract for personal sites (zero theme, zero accent, zero runtime dependencies).",
   "repository": {
@@ -40,9 +40,9 @@
     "./tools/scope-guard": "./tools/scope-guard.mjs"
   },
   "bin": {
-    "opal-contract-check": "./tools/contract-check.mjs",
-    "opal-headless-lint": "./tools/headless-lint.mjs",
-    "opal-scope-guard": "./tools/scope-guard.mjs"
+    "opal-contract-check": "tools/contract-check.mjs",
+    "opal-headless-lint": "tools/headless-lint.mjs",
+    "opal-scope-guard": "tools/scope-guard.mjs"
   },
   "scripts": {
     "test": "node --test test/opal.test.mjs",
